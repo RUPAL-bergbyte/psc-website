@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PSC | Professional Specification Club</title>
+  <meta name="description" content="PSC, the Professional Specification Club of LNCT Group.">
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loader"><div><img src="images/logo.png" alt="PSC logo"><h1>PSC</h1><p>Professional Specification Club</p></div></div>
+  <div id="progress"></div><div id="glow"></div>
+
+  <header id="nav">
+    <a href="#home" class="brand"><img src="images/logo.png" alt="PSC"><span><b>PSC</b><small>Professional Specification Club</small></span></a>
+    <button id="burger" aria-label="Menu">☰</button>
+    <nav id="menu">
+      <a href="#about">About</a><a href="#events">Events</a><a href="#gallery">Framebook</a><a href="#team">Team</a><a href="#join" class="btn small">Join Us</a>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="bg"></div><div class="beam"></div>
+    <div class="hero-in">
+      <p class="eyebrow">PROFESSIONAL SPECIFICATION CLUB</p>
+      <h1>Where Students Become <em>Professionals</em></h1>
+      <p class="type">We <span id="typed"></span><i>|</i></p>
+      <div class="cta"><a href="#join" class="btn">Become a Member</a><a href="#events" class="btn ghost">Explore Events</a></div>
+    </div>
+    <a href="#about" class="scroll">Step into the world of PSC ↓</a>
+  </section>
+
+  <section class="stats">
+    <div><b data-n="7" data-suffix="+">0</b><span>Events Hosted</span></div>
+    <div><b data-n="1">0</b><span>Upcoming Event</span></div>
+    <div><b data-n="100" data-suffix="+">0</b><span>Students Reached</span></div>
+    <div><b data-n="3">0</b><span>Core Leaders</span></div>
+  </section>
+
+  <section id="about" class="wrap">
+    <h2 class="reveal">About <em>PSC</em></h2>
+    <div class="grid3">
+      <article class="card reveal"><h3>Speak</h3><p>Podium confidence, clear articulation and persuasive storytelling.</p></article>
+      <article class="card reveal"><h3>Present</h3><p>Corporate etiquette, grooming and a polished professional persona.</p></article>
+      <article class="card reveal"><h3>Lead</h3><p>Think fast, argue both sides and take decisions under pressure.</p></article>
+    </div>
+  </section>
+
+  <section id="events" class="wrap dark">
+    <h2 class="reveal"><em>Events</em></h2>
+    <div class="mq" aria-label="PSC events marquee"><div id="eventMarquee"></div></div>
+    <h3 class="mini">Events That Took Place</h3>
+    <div class="grid4" id="evgrid"></div>
+    <h3 class="mini">Upcoming Event</h3>
+    <div class="tr reveal">
+      <p class="badge"><i></i> UPCOMING · TRUST NO ONE</p>
+      <h3 class="glitch" data-t="THE TRAITORS">THE TRAITORS</h3>
+      <p class="tp">A game of deception, strategy and nerve. Among you hides a traitor. Will you find them before it is too late?</p>
+      <div id="cd"><div><b>00</b>Days</div><div><b>00</b>Hours</div><div><b>00</b>Mins</div><div><b>00</b>Secs</div></div>
+      <p id="who">???</p>
+      <button class="btn red" id="rev">Who is the traitor?</button>
+    </div>
+  </section>
+
+  <section id="gallery" class="wrap">
+    <h2 class="reveal">THE <em>FRAMEBOOK</em></h2>
+    <div class="fbwrap"><button class="btn" id="fbBtn">Open the Framebook 📸</button></div>
+    <div class="fb" id="fb"></div>
+  </section>
+
+  <section id="team" class="wrap dark">
+    <h2 class="reveal">Meet <em>the Team</em></h2>
+    <div class="grid3" id="teamGrid"></div>
+  </section>
+
+  <section id="join" class="wrap">
+    <h2 class="reveal">Join <em>the Club</em></h2>
+    <form id="form" class="reveal" novalidate>
+      <input name="n" placeholder="Full Name">
+      <input name="e" type="email" placeholder="Email Address">
+      <input name="en" placeholder="Enrollment No. (e.g. 0105CS231001)">
+      <div class="two">
+        <select name="d"><option value="">Department</option><option>Engineering</option><option>Management (MBA)</option><option>Computer Applications (MCA)</option><option>Pharmacy</option><option>Other</option></select>
+        <input name="b" placeholder="Branch (e.g. CSE)">
+      </div>
+      <textarea name="m" rows="3" placeholder="Why do you want to join PSC?"></textarea>
+      <button class="btn" type="submit">Submit Application</button>
+      <p id="msg"></p>
+    </form>
+  </section>
+
+  <footer><img src="images/logo.png" alt="PSC logo"><p>© 2026 PSC · Professional Specification Club · LNCT Group</p></footer>
+  <button id="top" aria-label="Back to top">↑</button>
+
+  <div id="lb"><button class="nv" id="pv">‹</button><img alt="PSC gallery image"><button class="nv" id="nx">›</button><span id="cap"></span></div>
+
+  <div id="pf" aria-hidden="true">
+    <div class="pfc">
+      <div class="pfi"></div><button id="pfx" aria-label="Close profile">×</button>
+      <div class="pft"><small></small><h3></h3><q></q><p></p></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
