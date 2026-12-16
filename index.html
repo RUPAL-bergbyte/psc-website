@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PSC | Professional Specification Club</title>
+ <title>PSC LNCT Bhopal | Professional Specification Club</title>
+ <meta name="description" content="Discover the Professional Specification Club (PSC) at LNCT Bhopal. Develop public speaking, communication, leadership and professional skills through exciting student events, activities and opportunities.">
+ <meta name="robots" content="index, follow">
+ <link rel="canonical" href="https://rupal-bergbyte.github.io/psc-website/">
+ <meta property="og:title" content="PSC LNCT Bhopal | Professional Specification Club">
+ <meta property="og:description" content="Where voices find power and confidence finds a stage. Explore PSC events, activities and membership opportunities at LNCT Bhopal.">
+ <meta property="og:url" content="https://rupal-bergbyte.github.io/psc-website/">
+ <meta property="og:type" content="website">
   <meta name="description" content="PSC, the Professional Specification Club of LNCT Group.">
   <link rel="icon" href="images/logo.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@300;400;500&display=swap">
@@ -75,21 +82,68 @@
     <div class="grid3" id="teamGrid"></div>
   </section>
 
-  <section id="join" class="wrap">
-    <h2 class="reveal">Join <em>the Club</em></h2>
-    <form id="form" class="reveal" novalidate>
-      <input name="n" placeholder="Full Name">
-      <input name="e" type="email" placeholder="Email Address">
-      <input name="en" placeholder="Enrollment No. (e.g. 0105CS231001)">
-      <div class="two">
-        <select name="d"><option value="">Department</option><option>Engineering</option><option>Management (MBA)</option><option>Computer Applications (MCA)</option><option>Pharmacy</option><option>Other</option></select>
-        <input name="b" placeholder="Branch (e.g. CSE)">
+  
+ <section id="join" class="wrap">
+  <h2 class="reveal">Join <em>the Club</em></h2>
+  <p class="form-intro">
+    Your voice. Your ideas. Your opportunity.
+    Become a part of the PSC journey.
+  </p>
+
+  <form id="form" class="reveal" novalidate>
+
+    <input name="n" placeholder="Full Name" required>
+
+    <input name="phone" type="tel"
+      placeholder="Phone Number (10 digits)"
+      maxlength="10" inputmode="numeric" required>
+
+    <input name="e" type="email"
+      placeholder="Email Address" required>
+
+    <input name="en"
+      placeholder="Enrollment Number (e.g. 0105CS231001)"
+      required>
+
+    <div class="two">
+      <select name="college" required>
+        <option value="">Select College</option>
+        <option>LNCT University</option>
+        <option>LNCT Main</option>
+        <option>LNCTS</option>
+        <option>LNCTE</option>
+      </select>
+
+      <input name="b" placeholder="Branch (e.g. CSE)" required>
+    </div>
+
+    <input name="section" placeholder="Section (e.g. A)" required>
+
+    <div class="department-box">
+      <h3>Choose Your Department(s)</h3>
+      <p>You can select more than one department.</p>
+
+      <div class="department-grid">
+        <label><input type="checkbox" name="departments" value="Ideation and Research"> Ideation & Research</label>
+        <label><input type="checkbox" name="departments" value="Social Media Management"> Social Media Management</label>
+        <label><input type="checkbox" name="departments" value="Content Creation"> Content Creation</label>
+        <label><input type="checkbox" name="departments" value="Event Management"> Event Management</label>
+        <label><input type="checkbox" name="departments" value="Videography / Photography"> Videography / Photography</label>
+        <label><input type="checkbox" name="departments" value="Graphics"> Graphics</label>
+        <label><input type="checkbox" name="departments" value="Marketing & PR"> Marketing & PR</label>
+        <label><input type="checkbox" name="departments" value="Video Editing"> Video Editing</label>
+        <label><input type="checkbox" name="departments" value="Anchoring"> Anchoring</label>
       </div>
-      <textarea name="m" rows="3" placeholder="Why do you want to join PSC?"></textarea>
-      <button class="btn" type="submit">Submit Application</button>
-      <p id="msg"></p>
-    </form>
-  </section>
+    </div>
+
+    <textarea name="m" rows="4"
+      placeholder="Why do you want to join PSC?"
+      required></textarea>
+
+    <button class="btn" type="submit">Submit Application</button>
+    <p id="msg" role="status" aria-live="polite"></p>
+  </form>
+ </section>
 
   <footer><img src="images/logo.png" alt="PSC logo"><p>© 2026 PSC · Professional Specification Club · LNCT Group</p></footer>
   <button id="top" aria-label="Back to top">↑</button>

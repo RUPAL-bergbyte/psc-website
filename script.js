@@ -246,6 +246,9 @@ $$('.card').forEach(card => {
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyGYllqmyneXqk4WaZ3P3eAIx3PBTYGDFyoKCvGEoBUCjh3R-4dDO0H3CYAmB2ogdsl/exec';
 
 /* JOIN FORM VALIDATION + GOOGLE SHEETS SUBMISSION */
+
+/* JOIN FORM VALIDATION + GOOGLE SHEETS SUBMISSION */
+
 $('#form').onsubmit = async e => {
   e.preventDefault();
 
@@ -253,50 +256,59 @@ $('#form').onsubmit = async e => {
   const submitButton = form.querySelector('button[type="submit"]');
   const message = $('#msg');
 
-  const rules = {
-    n: value => value.trim().length > 2,
-    e: value => /^\S+@\S+\.\S+$/.test(value),
-    en: value => /^[A-Za-z0-9]{6,15}$/.test(value.trim()),
-    d: value => value !== '',
-    b: value => value.trim().length > 1,
-    m: value => value.trim().length > 2
-  };
-
-  let valid = true;
-
-  for (const key in rules) {
-    const good = rules[key](form.elements[key].value);
-    form.elements[key].classList.toggle('bad', !good);
-    valid = valid && good;
-  }
-
-  if (!valid) {
-    message.textContent = 'Please complete all fields with valid details.';
-    return;
-  }
-
-  if (!GOOGLE_SCRIPT_URL.startsWith('https://script.google.com/macros/s/') ||
-      !GOOGLE_SCRIPT_URL.endsWith('/exec')) {
-    message.textContent = 'Setup required: add your Google Apps Script Web App URL in script.js.';
-    return;
-  }
+  const departments = [
+    ...form.querySelectorAll('input[name="departments"]:checked')
+  ].map(input => input.value);
 
   const application = {
     fullName: form.elements.n.value.trim(),
+    phone: form.elements.phone.value.trim(),
     email: form.elements.e.value.trim(),
     enrollment: form.elements.en.value.trim().toUpperCase(),
-    department: form.elements.d.value,
+    college: form.elements.college.value,
     branch: form.elements.b.value.trim(),
+    section: form.elements.section.value.trim(),
+    departments: departments,
     reason: form.elements.m.value.trim()
   };
+
+  const checks = [
+    [application.fullName.length > 2, form.elements.n],
+    [/^\d{10}$/.test(application.phone), form.elements.phone],
+    [/^\S+@\S+\.\S+$/.test(application.email), form.elements.e],
+    [/^[A-Za-z0-9]{6,15}$/.test(application.enrollment), form.elements.en],
+    [application.college !== '', form.elements.college],
+    [application.branch.length > 1, form.elements.b],
+    [application.section.length > 0, form.elements.section],
+    [departments.length > 0, form.querySelector('.department-box')],
+    [application.reason.length > 2, form.elements.m]
+  ];
+
+  let valid = true;
+
+  checks.forEach(([good, element]) => {
+    element.classList.toggle('bad', !good);
+    if (!good) valid = false;
+  });
+
+  if (!valid) {
+    message.textContent =
+      'Please complete all fields correctly and select at least one department.';
+    return;
+  }
+
+  if (!GOOGLE_SCRIPT_URL.startsWith(
+    'https://script.google.com/macros/s/'
+  ) || !GOOGLE_SCRIPT_URL.endsWith('/exec')) {
+    message.textContent = 'Google Sheets connection needs configuration.';
+    return;
+  }
 
   submitButton.disabled = true;
   submitButton.textContent = 'Submitting...';
   message.textContent = 'Sending your application...';
 
   try {
-    // Google Apps Script cross-origin submission.
-    // no-cors means the browser cannot read the server's response.
     await fetch(GOOGLE_SCRIPT_URL, {
       method: 'POST',
       mode: 'no-cors',
@@ -307,21 +319,25 @@ $('#form').onsubmit = async e => {
     });
 
     message.textContent =
-      `Thank you, ${application.fullName}! Your application has been submitted.`;
+      'Thank you, ' + application.fullName +
+      '! Your application request has been sent.';
 
     form.reset();
-    Object.keys(rules).forEach(key => {
-      form.elements[key].classList.remove('bad');
+
+    checks.forEach(([, element]) => {
+      element.classList.remove('bad');
     });
+
   } catch (error) {
     console.error('PSC application submission failed:', error);
     message.textContent =
-      'Could not send your application. Please check your internet connection and try again.';
+      'Unable to send your application. Please try again.';
   } finally {
     submitButton.disabled = false;
     submitButton.textContent = 'Submit Application';
   }
 };
+
 
 /* Run reveal observer after dynamically creating event/team cards */
 observeRevealElements();

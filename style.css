@@ -189,3 +189,102 @@ footer img{width:50px;border-radius:50%;margin-bottom:8px}
   .mq div{font-size:17px;letter-spacing:2px}
 }
 @media(hover:none){#glow{display:none}}
+
+/* PSC RECRUITMENT FORM UPGRADE */
+
+.form-intro {
+  text-align: center;
+  color: var(--mut);
+  margin: -30px auto 35px;
+  max-width: 550px;
+  font-size: 14px;
+}
+
+#form {
+  max-width: 680px;
+}
+
+#form input,
+#form select,
+#form textarea {
+  width: 100%;
+  min-width: 0;
+}
+
+#form input:focus,
+#form select:focus,
+#form textarea:focus {
+  box-shadow: 0 0 15px rgba(212,175,55,.10);
+}
+
+.department-box {
+  padding: 24px;
+  border: 1px solid rgba(212,175,55,.35);
+  border-radius: 14px;
+  background: linear-gradient(145deg,#13131a,#09090d);
+  transition: .3s;
+}
+
+.department-box.bad {
+  border-color: #e55;
+}
+
+.department-box h3 {
+  color: var(--gold);
+  font-size: 19px;
+  margin-bottom: 5px;
+}
+
+.department-box > p {
+  color: var(--mut);
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.department-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.department-grid label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid rgba(212,175,55,.16);
+  border-radius: 9px;
+  color: var(--tx);
+  font-size: 12px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.department-grid label:hover {
+  border-color: var(--gold);
+  background: rgba(212,175,55,.07);
+}
+
+.department-grid input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+#form button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media(max-width:520px) {
+  .department-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .department-box {
+    padding: 17px;
+  }
+}
