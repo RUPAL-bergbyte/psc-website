@@ -24,7 +24,7 @@ const team = [
     p: 'images/president-av.jpg', a: 'images/president-av.jpg',
     q: 'Leading PSC with vision, confidence and dedication.',
     b: 'As President, I aim to create an environment where every member gets the opportunity to speak, lead, learn and grow. Together, we will make PSC a platform for excellence.',
-    photoSize: '90% auto', photoPosition: 'center 40%'
+    photoSize: '90% auto', photoPosition: 'center 24%'
   },
   {
     r: 'Vice President', n: 'Ayush Shukla',
